@@ -108,6 +108,19 @@ done
 
 4. Kindle 原生阅读器打开一本书停在中间。分别点平板「测试下一页」「测试上一页」。两边确认翻页后，再按 [使用说明书](使用说明书.md#二开始阅读) 测 S Pen。
 
+## 用 S Pen 翻页时 Kindle 仍自动息屏
+
+旧版示例关闭了 Button Mapper 的 `keep_awake`。在 Kindle 的 `/mnt/us/kindle-button-mapper/spen.ini` 里，把 `[settings]` 下的 `keep_awake = false` 改成 `keep_awake = true`，保留原来的 `uniq` 和翻页映射。开启后，Button Mapper 收到按键时最多每分钟刷新一次 Kindle 的休眠计时。设备闲置时仍会按系统的睡眠定时器休眠。 [Button Mapper v1.8.2 源码](https://github.com/zampierilucas/kindle-button-mapper-rs/blob/v1.8.2/src/main.rs#L449-L455)
+
+如果 Button Mapper v1.8.2 正在运行，在 Kindle 的 SSH 会话中执行 `cat /tmp/kindle-spen-mapper.pid` 和 `ps`。确认该 PID 对应正在使用 `spen.ini` 的映射器，再执行以下命令重新加载配置。如果映射器尚未运行，直接按[映射器启动步骤](#配置并启动原生阅读器映射)的第 3 步启动。
+
+```sh
+kill -HUP "$(cat /tmp/kindle-spen-mapper.pid)"
+tail -n 20 /tmp/kindle-spen-mapper.log
+```
+
+运行中的映射器应记录 `Config reloaded in place`。回到 Kindle 的书页，隔几分钟用 S Pen 翻一页，全程只用笔翻页并持续超过原来息屏的时间。翻页后可在映射器日志里查找 `keep-awake: re-armed screensaver idle timer`。如果经常在同一页停留超过十分钟，可在 Kindle「设置 → 设备选项 → 睡眠定时器」里把时长调到 30 分钟或 1 小时（如果菜单提供该选项）。 [Amazon 论坛的菜单说明](https://www.amazonforum.com/s/question/0D5at00000fVeQBCA0/set-my-keys-node-to-shut-off-after-a-period-of-time)
+
 ## 重启后恢复已配对的 Kindle
 
 HID 和映射器没有设置为随 Kindle 开机启动。完整重启后，保存在 `/mnt/us` 的文件仍可复用，`/tmp` 中本次运行的 PID 和日志会重新生成。

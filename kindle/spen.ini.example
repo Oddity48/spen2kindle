@@ -1,6 +1,6 @@
 # Kindle Button Mapper v1.8.2. Copy as spen.ini and use the tablet's UHID uniq.
 [settings]
-keep_awake = false
+keep_awake = true
 log_buttons = true
 
 [device.spen_tablet]
