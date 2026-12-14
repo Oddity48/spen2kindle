@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">S Pen Kindle 翻页</string>
+    <string name="notification_channel">蓝牙翻页中转</string>
+    <string name="notification_text">轻触返回翻页控制或纯黑阅读模式。</string>
+    <string name="start_bridge">启动蓝牙中转</string>
+    <string name="refresh_bridge">刷新连接</string>
+    <string name="stop_bridge">停止中转</string>
+    <string name="nearby_required">需要「附近设备」权限才能使用蓝牙中转，可在系统应用权限中开启。</string>
+    <string name="foreground_failed">蓝牙前台服务启动失败，请在应用可见时重试。</string>
+    <string name="discover_permission">首次配对需要允许平板被附近设备发现。</string>
+    <string name="bluetooth_settings">蓝牙设置</string>
+    <string name="discoverable">允许 Kindle 发现平板（120 秒）</string>
+    <string name="no_bonded_devices">暂无已配对设备。首次配对时，先允许 Kindle 发现平板。</string>
+    <string name="paired_devices">已配对设备</string>
+    <string name="connect_device">连接 %1$s</string>
+    <string name="disconnect_device">断开 %1$s</string>
+    <string name="connecting_device">连接中 · %1$s（点按断开）</string>
+    <string name="disconnecting_device">断开中 · %1$s</string>
+    <string name="hid_status">蓝牙 HID：%1$s</string>
+    <string name="kindle_status">Kindle：%1$s</string>
+    <string name="named_link">%1$s · %2$s</string>
+    <string name="spen_status">S Pen：%1$s</string>
+    <string name="test_title">翻页测试</string>
+    <string name="test_previous">测试上一页</string>
+    <string name="test_next">测试下一页</string>
+    <string name="enter_reading">进入纯黑保活模式</string>
+    <string name="exit_reading">双击屏幕退出保活模式</string>
+    <string name="reading_description">纯黑保活模式。双击屏幕或使用返回键退出。</string>
+    <string name="settings_unavailable">系统无法打开该蓝牙界面。</string>
+</resources>

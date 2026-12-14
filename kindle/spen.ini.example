@@ -1,0 +1,12 @@
+# Kindle Button Mapper v1.8.2. Copy as spen.ini and use the tablet's UHID uniq.
+[settings]
+keep_awake = false
+log_buttons = true
+
+[device.spen_tablet]
+uniq = 00:00:00:00:00:00
+grab = true
+
+[device.spen_tablet.buttons]
+109 = /mnt/us/kindle-button-mapper/scripts/kindle.sh next_page_tap
+104 = /mnt/us/kindle-button-mapper/scripts/kindle.sh prev_page_tap

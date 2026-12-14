@@ -1,0 +1,11 @@
+.gradle/
+.idea/
+.kotlin/
+**/build/
+local.properties
+*.iml
+app/libs/*.aar
+app/libs/*.jar
+/artifacts/*.apk
+/artifacts/SHA256SUMS.txt
+/kindle/spen.ini
